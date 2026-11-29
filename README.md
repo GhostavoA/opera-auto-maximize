@@ -1,70 +1,72 @@
 # opera-auto-maximize
 
-Script [AutoHotkey v2](https://www.autohotkey.com/) para Windows que maximiza automaticamente a janela do Opera quando uma aba é arrastada para outro monitor.
+[AutoHotkey v2](https://www.autohotkey.com/) script for Windows that automatically maximizes the Opera window when a tab is dragged to another monitor.
 
-## O problema
+Versão em português: branch [`pt-br`](https://github.com/GhostavoA/opera-auto-maximize/tree/pt-br).
 
-Ao arrastar uma aba de uma janela maximizada do Opera para outro monitor, a janela nova herda o tamanho da janela de origem: fica do tamanho da tela (ou quase), mas **não maximizada**. Consequências:
+## The problem
 
-- é preciso maximizar manualmente toda vez;
-- a janela pode cobrir a barra de tarefas, inclusive quando ela está configurada para ocultar automaticamente;
-- os botões de minimizar, maximizar e fechar ficam fora da posição habitual.
+When you drag a tab out of a maximized Opera window onto another monitor, the new window inherits the size of the source window: it is as large as the screen (or nearly so), but **not maximized**. As a result:
 
-O Opera não oferece configuração para mudar esse comportamento.
+- you have to maximize it manually every time;
+- the window can cover the taskbar, including when the taskbar is set to auto-hide;
+- the minimize, maximize and close buttons are not where you expect them.
 
-## O que o script faz
+Opera has no setting to change this behavior.
 
-Roda em segundo plano e, sempre que uma janela do Opera **aparece** ou **muda de monitor**, verifica se ela ocupa pelo menos 90% da área útil do monitor sem estar maximizada. Se ocupar, maximiza.
+## What the script does
 
-- Age só depois que o botão do mouse é solto, então não interfere no arraste.
-- Não mexe em tela cheia (F11 ou vídeo em tela cheia).
-- Restaurar ou redimensionar uma janela manualmente no mesmo monitor não é desfeito.
-- Janelas menores que o limiar são ignoradas.
+It runs in the background and, whenever an Opera window **appears** or **moves to another monitor**, checks whether it covers at least 90% of that monitor's work area without being maximized. If it does, the script maximizes it.
 
-## Requisitos
+- It acts only after the mouse button is released, so it does not interfere with the drag.
+- It leaves fullscreen alone (F11 or fullscreen video).
+- Manually restoring or resizing a window on the same monitor is not undone.
+- Windows smaller than the threshold are ignored.
 
-- Windows 10 (versão 1703 ou superior) ou Windows 11
-- AutoHotkey v2.0 ou superior
+## Requirements
 
-## Instalação
+- Windows 10 (version 1703 or later) or Windows 11
+- AutoHotkey v2.0 or later
 
-1. Instale o [AutoHotkey v2](https://www.autohotkey.com/).
-2. Baixe o arquivo `opera-maximizar.ahk`.
-3. Dê dois cliques no arquivo. Um ícone "H" aparece na bandeja do sistema enquanto o script está ativo.
+## Installation
 
-**Iniciar com o Windows:** `Win + R` → digite `shell:startup` → coloque um atalho para `opera-maximizar.ahk` na pasta que abrir.
+1. Install [AutoHotkey v2](https://www.autohotkey.com/).
+2. Download `opera-auto-maximize.ahk`.
+3. Double-click the file. An "H" icon appears in the system tray while the script is running.
 
-**Pausar ou encerrar:** clique com o botão direito no ícone da bandeja → *Pause Script* ou *Exit*.
+**Start with Windows:** press `Win + R` → type `shell:startup` → put a shortcut to `opera-auto-maximize.ahk` in the folder that opens.
 
-## Configuração
+**Pause or exit:** right-click the tray icon → *Pause Script* or *Exit*.
 
-Variáveis no início do arquivo:
+## Configuration
 
-| Variável | Padrão | Função |
+Variables at the top of the file:
+
+| Variable | Default | Purpose |
 |---|---|---|
-| `PROCESSOS` | `opera.exe` | Executáveis monitorados, em minúsculas. Exemplo com dois: `Map("opera.exe", true, "chrome.exe", true)` |
-| `LIMIAR` | `0.90` | Fração mínima da área útil do monitor (largura e altura) para a janela ser maximizada. Diminua (ex.: `0.5`) se costuma arrastar abas de um monitor menor para um maior. |
-| `INTERVALO` | `200` | Intervalo entre verificações, em milissegundos. |
+| `PROCESSES` | `opera.exe` | Monitored executables, in lowercase. Example with two: `Map("opera.exe", true, "chrome.exe", true)` |
+| `THRESHOLD` | `0.90` | Minimum fraction of the monitor's work area (width and height) for a window to be maximized. Lower it (e.g. `0.5`) if you often drag tabs from a smaller monitor to a larger one. |
+| `INTERVAL` | `200` | Interval between checks, in milliseconds. |
 
-Em princípio funciona com outros navegadores baseados em Chromium (Chrome, Edge, Brave) adicionando o executável em `PROCESSOS`, mas isso não foi testado.
+In principle it also works with other Chromium-based browsers (Chrome, Edge, Brave) if you add their executable to `PROCESSES`, but this has not been tested.
 
-## Como funciona
+## How it works
 
-1. A cada `INTERVALO` ms, o script pega a janela ativa e ignora se ela não pertencer a um processo de `PROCESSOS`.
-2. Ignora a janela se estiver minimizada, em tela cheia (sem o estilo `WS_THICKFRAME`) ou se o botão esquerdo do mouse estiver pressionado.
-3. Identifica o monitor pelo centro da janela. Se for a primeira vez que a janela é vista, ou se ela mudou de monitor desde a última verificação, avalia: estado normal e tamanho maior ou igual a `LIMIAR` da área útil → `WinMaximize`.
-4. Guarda o monitor de cada janela para não reavaliá-la sem necessidade; a cada minuto descarta registros de janelas já fechadas.
-5. O script se declara *per-monitor DPI aware* (`SetThreadDpiAwarenessContext`) para comparar tamanhos corretamente quando os monitores têm escalas diferentes.
+1. Every `INTERVAL` ms, the script takes the active window and ignores it unless it belongs to a process in `PROCESSES`.
+2. It skips the window if it is minimized, in fullscreen (no `WS_THICKFRAME` style), or if the left mouse button is held down.
+3. It identifies the monitor from the window's center. If this is the first time the window is seen, or it has moved to another monitor since the last check, it evaluates it: normal state and size at least `THRESHOLD` of the work area → `WinMaximize`.
+4. It remembers each window's monitor so it does not re-evaluate it needlessly; once a minute it drops entries for windows that have been closed.
+5. The script declares itself *per-monitor DPI aware* (`SetThreadDpiAwarenessContext`) so sizes are compared correctly when monitors use different scaling.
 
-Ser avaliado por mudança de monitor cobre também o caso em que a aba arrastada é a única da janela: nesse caso o Opera move a própria janela (já restaurada) em vez de criar uma nova.
+Re-evaluating on monitor change also covers the case where the dragged tab is the only one in its window: Opera then moves the window itself (already restored) instead of creating a new one.
 
-## Limitações
+## Limitations
 
-- A detecção de tela cheia assume o comportamento do Chromium, que retira a borda redimensionável da janela nesse modo. Se uma versão futura do Opera mudar isso, um vídeo em tela cheia pode ser maximizado e sair da tela cheia.
-- Uma janela que você deixe intencionalmente com 90% ou mais da tela e mova para outro monitor também será maximizada.
-- Só a janela ativa é verificada (a janela recém-arrastada sempre fica ativa).
-- Opera GX: confirme o nome do executável no Gerenciador de Tarefas e ajuste `PROCESSOS` se for diferente de `opera.exe`.
+- Fullscreen detection relies on Chromium's behavior of removing the window's resizable border in that mode. If a future Opera version changes this, a fullscreen video could get maximized and drop out of fullscreen.
+- A window you intentionally leave at 90% or more of the screen and move to another monitor will also be maximized.
+- Only the active window is checked (a freshly dragged window is always active).
+- Opera GX: check the executable name in Task Manager and adjust `PROCESSES` if it is not `opera.exe`.
 
-## Licença
+## License
 
 [MIT](LICENSE)
