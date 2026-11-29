@@ -2,6 +2,8 @@
 
 [AutoHotkey v2](https://www.autohotkey.com/) script for Windows that automatically maximizes the Opera window when a tab is dragged to another monitor.
 
+Built for **Opera GX**, but it should work with the standard Opera browser as well, since both run as the same process (`opera.exe`).
+
 Versão em português: branch [`pt-br`](https://github.com/GhostavoA/opera-auto-maximize/tree/pt-br).
 
 ## The problem
@@ -27,6 +29,7 @@ It runs in the background and, whenever an Opera window **appears** or **moves t
 
 - Windows 10 (version 1703 or later) or Windows 11
 - AutoHotkey v2.0 or later
+- Opera GX or Opera
 
 ## Installation
 
@@ -65,7 +68,6 @@ Re-evaluating on monitor change also covers the case where the dragged tab is th
 - Fullscreen detection relies on Chromium's behavior of removing the window's resizable border in that mode. If a future Opera version changes this, a fullscreen video could get maximized and drop out of fullscreen.
 - A window you intentionally leave at 90% or more of the screen and move to another monitor will also be maximized.
 - Only the active window is checked (a freshly dragged window is always active).
-- Opera GX: check the executable name in Task Manager and adjust `PROCESSES` if it is not `opera.exe`.
 
 ## License
 
