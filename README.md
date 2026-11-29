@@ -2,6 +2,8 @@
 
 Script [AutoHotkey v2](https://www.autohotkey.com/) para Windows que maximiza automaticamente a janela do Opera quando uma aba é arrastada para outro monitor.
 
+Feito para o **Opera GX**, mas em princípio funciona também no Opera comum, já que as duas versões rodam com o mesmo processo (`opera.exe`).
+
 ## O problema
 
 Ao arrastar uma aba de uma janela maximizada do Opera para outro monitor, a janela nova herda o tamanho da janela de origem: fica do tamanho da tela (ou quase), mas **não maximizada**. Consequências:
@@ -25,6 +27,7 @@ Roda em segundo plano e, sempre que uma janela do Opera **aparece** ou **muda de
 
 - Windows 10 (versão 1703 ou superior) ou Windows 11
 - AutoHotkey v2.0 ou superior
+- Opera GX ou Opera
 
 ## Instalação
 
@@ -63,7 +66,6 @@ Ser avaliado por mudança de monitor cobre também o caso em que a aba arrastada
 - A detecção de tela cheia assume o comportamento do Chromium, que retira a borda redimensionável da janela nesse modo. Se uma versão futura do Opera mudar isso, um vídeo em tela cheia pode ser maximizado e sair da tela cheia.
 - Uma janela que você deixe intencionalmente com 90% ou mais da tela e mova para outro monitor também será maximizada.
 - Só a janela ativa é verificada (a janela recém-arrastada sempre fica ativa).
-- Opera GX: confirme o nome do executável no Gerenciador de Tarefas e ajuste `PROCESSOS` se for diferente de `opera.exe`.
 
 ## Licença
 
